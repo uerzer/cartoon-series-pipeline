@@ -1,0 +1,24 @@
+{
+  "shots": [
+    {
+      "scene": "village_square",
+      "characters": ["santa_clay", "elf_clay"],
+      "camera": "master_cam",
+      "start_frame": 0,
+      "end_frame": 120,
+      "action": "wave_greeting",
+      "dialogue": "Merry Christmas!",
+      "audio_cue": "jingle_bells_short.wav"
+    },
+    {
+      "scene": "village_square",
+      "characters": ["santa_clay", "reindeer_clay"],
+      "camera": "tracking_cam",
+      "start_frame": 121,
+      "end_frame": 240,
+      "action": "sleigh_departure",
+      "dialogue": "Onward!",
+      "audio_cue": "sleigh_bells.wav"
+    }
+  ]
+}

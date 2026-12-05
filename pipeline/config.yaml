@@ -1,0 +1,37 @@
+# Cartoon series pipeline configuration
+project:
+  name: "Christmas Cartoon Series"
+  style: "claymation"
+  target_fps: 12
+  render_fps: 24
+  resolution:
+    width: 1920
+    height: 1080
+
+paths:
+  unity_project: "../unity"
+  builds_dir: "../builds"
+  shots_dir: "../shots"
+  assets_dir: "../unity/Assets"
+
+unity:
+  version: "6.0"
+  pipeline: "URP"
+  editor_path: "C:/Program Files/Unity/Hub/Editor/6000.x.x/Editor/Unity.exe"  # update to your install
+  capture_tool: "Recorder"  # Unity Recorder or custom capture script
+
+render:
+  samples: 32
+  denoise: false
+  antialiasing: "FXAA"
+  color_space: "Linear"
+
+audio:
+  sample_rate: 48000
+  bitrate: "192k"
+
+ffmpeg:
+  codec: "libx264"
+  preset: "slow"
+  crf: 18
+  pix_fmt: "yuv420p"
