@@ -21,6 +21,14 @@ hermes config set delegation.provider gemini
 hermes config set delegation.model google/gemini-3.5-flash
 hermes config set tts.provider edge
 
+echo == Step 4b: Restore SOUL.md and SHARED-NOTES.md ==
+set "TARGET_HERMES=%HERMES_HOME%"
+if not defined TARGET_HERMES if exist "%LOCALAPPDATA%\hermes" set "TARGET_HERMES=%LOCALAPPDATA%\hermes"
+if not defined TARGET_HERMES set "TARGET_HERMES=%USERPROFILE%\.hermes"
+if not exist "%TARGET_HERMES%" mkdir "%TARGET_HERMES%"
+copy /Y "%~dp0hermes\SOUL.md" "%TARGET_HERMES%\SOUL.md" >nul
+copy /Y "%~dp0hermes\SHARED-NOTES.md" "%TARGET_HERMES%\SHARED-NOTES.md" >nul
+
 echo == Step 5: Install Hermes skills ==
 hermes skill install make-the-film remote-render-farm
 
