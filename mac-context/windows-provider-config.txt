@@ -1,0 +1,29 @@
+# Hermes Provider Configuration — Windows
+# Run these commands in PowerShell on Windows
+# Copies Mac's provider setup: gemini (free AI Studio) + edge TTS
+
+# ===== MODEL PROVIDER =====
+hermes config set model.provider gemini
+hermes config set model.default google/gemini-3.5-flash
+
+# ===== DELEGATION PROVIDER (subagents) =====
+hermes config set delegation.provider gemini
+hermes config set delegation.model google/gemini-3.5-flash
+
+# ===== TTS (voice summaries, always free edge) =====
+hermes config set tts.provider edge
+
+# ===== FALLBACK PROVIDERS =====
+# Antigravity (authenticated, 20 models) — set up yourself with:
+hermes auth add antigravity-oauth
+
+# ===== VERTEX — DISABLED =====
+# Vertex is broken on this account (403 unpaid balance + 429 rate limit).
+# Do NOT re-enable. Use gemini provider instead.
+
+# ===== VERIFY =====
+hermes config get model.provider
+hermes config get model.default
+hermes config get delegation.provider
+hermes config get delegation.model
+hermes config get tts.provider
