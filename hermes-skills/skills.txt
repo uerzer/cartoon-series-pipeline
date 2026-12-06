@@ -1,0 +1,18 @@
+# Hermes Skills — Install on Windows
+
+Required skills for this pipeline:
+
+1. make-the-film — film methodology (briefs, workprint, look-and-fix, delivery)
+   Install: hermes skill install make-the-film
+
+2. remote-render-farm — Colab/Kaggle GPU rendering fallback (optional, for heavy shots)
+   Install: hermes skill install remote-render-farm
+
+3. hermes-agent — Hermes core configuration and auth
+   Already installed by default.
+
+Install command:
+  hermes skill install make-the-film remote-render-farm
+
+Verify:
+  hermes skills list

@@ -1,0 +1,13 @@
+# Hermes Config — Cartoon Series Pipeline
+
+Copy this file's settings to ~/.hermes/config.yaml on Windows, OR run the commands below:
+
+hermes config set model.provider gemini
+hermes config set model.default google/gemini-3.5-flash
+hermes config set delegation.provider gemini
+hermes config set delegation.model google/gemini-3.5-flash
+hermes config set tts.provider edge
+
+Then:
+- hermes auth add antigravity-oauth  (for Antigravity/Council fallback)
+- hermes skill install make-the-film remote-render-farm
