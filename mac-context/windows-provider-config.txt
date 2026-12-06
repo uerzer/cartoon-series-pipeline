@@ -33,3 +33,20 @@ hermes config get model.default
 hermes config get delegation.provider
 hermes config get delegation.model
 hermes config get tts.provider
+
+# ===== MULTI-KEY AI STUDIO + ANTIGRAVITY FALLBACK (config.yaml) =====
+# Put your AI Studio keys in %USERPROFILE%\.hermes\.env as:
+#   GOOGLE_API_KEY=...
+#   HERMES_DELEGATION_GEMINI_KEY_1=...
+#   HERMES_DELEGATION_GEMINI_KEY_2=...
+#   HERMES_DELEGATION_GEMINI_KEY_3=...
+#   HERMES_DELEGATION_GEMINI_KEY_4=...
+#   HERMES_DELEGATION_GEMINI_KEY_5=...
+# Then add fallback_providers under both top-level and delegation in config.yaml:
+# fallback_providers:
+#   - provider: gemini
+#     model: gemini-3.5-flash
+#     key_env: HERMES_DELEGATION_GEMINI_KEY_1
+#   ... (repeat _2 .. _5)
+#   - provider: antigravity-oauth
+#     model: gemini-4-hydrogen-medium
