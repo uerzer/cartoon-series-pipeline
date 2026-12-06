@@ -24,8 +24,8 @@ hermes config set tts.provider edge
 echo == Step 5: Install Hermes skills ==
 hermes skill install make-the-film remote-render-farm
 
-echo == Step 6: Authenticate Antigravity (for Council fallback) ==
-hermes auth add antigravity-oauth
+echo == Step 6: Install Antigravity OAuth plugin + agy CLI + authenticate ==
+call npx hermes-antigravity-oauth --yes || (hermes plugins install https://github.com/neerazz/hermes-antigravity-oauth --enable && hermes auth add antigravity-oauth)
 
 echo == Step 7: Open Unity project ==
 echo Open Unity Hub, click Add, select the unity/ folder in this repo.

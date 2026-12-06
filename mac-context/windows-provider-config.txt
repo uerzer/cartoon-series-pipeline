@@ -14,8 +14,14 @@ hermes config set delegation.model google/gemini-3.5-flash
 hermes config set tts.provider edge
 
 # ===== FALLBACK PROVIDERS =====
-# Antigravity (authenticated, 20 models) — set up yourself with:
-hermes auth add antigravity-oauth
+# Antigravity OAuth (requires the plugin + agy CLI — not built into Hermes core)
+# Option A (recommended, installs agy + plugin + runs login):
+npx hermes-antigravity-oauth --yes
+# Option B (manual plugin install + login, requires agy from https://antigravity.google/cli):
+# hermes plugins install https://github.com/neerazz/hermes-antigravity-oauth --enable
+# hermes auth add antigravity-oauth
+# Verify:
+# hermes auth status antigravity-oauth
 
 # ===== VERTEX — DISABLED =====
 # Vertex is broken on this account (403 unpaid balance + 429 rate limit).
