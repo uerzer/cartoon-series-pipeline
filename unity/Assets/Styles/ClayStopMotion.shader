@@ -16,6 +16,8 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
         _CavityStrength("Pore & Crevice Cavity", Range(0.0, 1.0)) = 0.38
         _GlazeAmount("Ceramic Glaze Sheen", Range(0.0, 1.0)) = 0.0
         _GlazeRoughness("Ceramic Glaze Roughness", Range(0.08, 0.6)) = 0.22
+        _SheenAmount("Clay Oil Sheen", Range(0.0, 1.0)) = 0.35
+        _SheenColor("Sheen Color", Color) = (1.0, 0.92, 0.82, 1.0)
 
         [Header(Terracotta Subsurface)]
         _SubsurfaceColor("Terracotta Scatter Color", Color) = (0.92, 0.42, 0.20, 1.0)
@@ -61,6 +63,8 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
             float _CavityStrength;
             float _GlazeAmount;
             float _GlazeRoughness;
+            float _SheenAmount;
+            float4 _SheenColor;
             float _SubsurfaceWrap;
             float _SubsurfaceIntensity;
             float _BoilIntensity;
@@ -250,7 +254,10 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
                     glazeSpec = half(min(D * F * 0.25, 4.0) * NdotL * _GlazeAmount);
                 }
 
-                half3 diffuseAndSss = (albedo * (half(orenNayar) * cavity) + sss * cavity);
+                // Soft oily-fingerprint sheen: real plasticine catches light at grazing angles (2026-12-12 research)
+                float sheenFresnel = pow(1.0 - saturate(dot(N, V)), 3.0);
+                half3 sheen = _SheenColor.rgb * half(sheenFresnel * wrapped * _SheenAmount * 0.35) * lerp(0.6h, 1.0h, cavity);
+                half3 diffuseAndSss = (albedo * (half(orenNayar) * cavity) + sss * cavity + sheen);
                 return (diffuseAndSss + glazeSpec) * radiance;
             }
 
