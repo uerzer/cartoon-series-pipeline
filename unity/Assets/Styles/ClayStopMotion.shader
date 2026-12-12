@@ -279,7 +279,7 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
                 half4 grainZ = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uvZ);
                 half4 grainTex = grainX * half(blend.x) + grainY * half(blend.y) + grainZ * half(blend.z);
 
-                half3 albedo = _BaseColor.rgb * grainTex.rgb;
+                half3 albedo = _BaseColor.rgb * lerp(half3(0.82h,0.82h,0.82h), grainTex.rgb * 1.6h, 0.45h); // grain is variation, not a black multiplier (batch fix 2026-12-12)
                 half cavity = lerp(1.0h, saturate(grainTex.a), half(_CavityStrength));
 
                 // Right-handed Triplanar fingerprint & modeling-tool normal perturbation
@@ -327,7 +327,7 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
                 #endif
 
                 // Soft clay Spherical Harmonics ambient + micro-pore cavity occlusion + HDR emission
-                half3 ambient = SampleSH(normalWS) * albedo * (0.88h * cavity);
+                half3 ambient = (SampleSH(normalWS) + half3(0.38h,0.36h,0.34h)) * albedo * (0.88h * cavity); // flat floor: SH is zero in batch renders
                 half3 finalColor = lighting + ambient + _EmissionColor.rgb;
                 finalColor = MixFog(finalColor, input.fogFactor);
 

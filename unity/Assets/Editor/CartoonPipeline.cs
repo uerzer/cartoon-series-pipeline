@@ -121,6 +121,15 @@ namespace CartoonPipeline
             }
         }
 
+
+        private static Transform FindDeep(Transform root, params string[] names)
+        {
+            if (root == null) return null;
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                foreach (var n in names)
+                    if (t.name == n) return t;
+            return null;
+        }
         public static void RenderShot()
         {
             string rawArgs = GetArg("-args");
@@ -163,6 +172,7 @@ namespace CartoonPipeline
 
             // Always force a fresh scene reload to purge previously instantiated rigs, snow, and props
             Scene activeScene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+            SetPass.Apply(shot.scene);
 
             bool isVillage = shot.scene == "village_square";
             CharRig santa = EnsureCharacter("santa_clay", shot.characters, isVillage && shot.action != "reindeer_warmup", activeScene);
