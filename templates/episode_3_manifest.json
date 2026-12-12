@@ -1,0 +1,60 @@
+{
+  "episode": 3,
+  "title": "Rudolph's Beacon",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e03_s01",
+      "scene": "village_square",
+      "characters": [
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "closeup_cam",
+      "start_frame": 0,
+      "end_frame": 95,
+      "action": "reindeer_warmup",
+      "dialogue": "Easy boy, check that glow!",
+      "audio_cue": "rudolph_glow.wav",
+      "output_dir": "builds/e03/shots/s01"
+    },
+    {
+      "shot_id": "e03_s02",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "tracking_cam",
+      "start_frame": 96,
+      "end_frame": 191,
+      "action": "sleigh_board_and_rev",
+      "dialogue": "Full brightness ahead!",
+      "audio_cue": "jingle_bells_short.wav",
+      "output_dir": "builds/e03/shots/s02"
+    },
+    {
+      "shot_id": "e03_s03",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 192,
+      "end_frame": 287,
+      "action": "sleigh_departure",
+      "dialogue": "Up through the winter clouds!",
+      "audio_cue": "sleigh_bells_takeoff.wav",
+      "output_dir": "builds/e03/shots/s03"
+    }
+  ]
+}

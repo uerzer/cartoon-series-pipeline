@@ -1,0 +1,61 @@
+{
+  "episode": 4,
+  "title": "Lighting the Square",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e04_s01",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 0,
+      "end_frame": 95,
+      "action": "wave_greeting",
+      "dialogue": "Gather round the tree!",
+      "audio_cue": "jingle_bells_short.wav",
+      "output_dir": "builds/e04/shots/s01"
+    },
+    {
+      "shot_id": "e04_s02",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 96,
+      "end_frame": 191,
+      "action": "tree_lighting",
+      "dialogue": "Three, two, one\u2014sparkle!",
+      "audio_cue": "tree_chime.wav",
+      "output_dir": "builds/e04/shots/s02"
+    },
+    {
+      "shot_id": "e04_s03",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 192,
+      "end_frame": 287,
+      "action": "final_gather",
+      "dialogue": "Brightest night of the year!",
+      "audio_cue": "grand_finale.wav",
+      "output_dir": "builds/e04/shots/s03"
+    }
+  ]
+}

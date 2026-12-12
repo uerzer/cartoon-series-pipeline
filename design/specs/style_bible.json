@@ -1,0 +1,109 @@
+{
+  "style_id": "pottery_claymation_v1",
+  "legacy_style_kit_alias": "claymation_v1",
+  "title": "Raw Handmade Pottery & Terracotta Stop-Motion Claymation",
+  "aesthetic_references": [
+    "Aardman Animations handmade physical clay sculpts",
+    "Laika Studios miniature tabletop tactile craftsmanship",
+    "Traditional folk-art unglazed earthenware and slip-decorated ceramics"
+  ],
+  "core_material_rules": {
+    "primary_medium": "Raw handmade brown pottery clay, porous terracotta, unglazed earthenware, and chalky mineral slip glazes",
+    "surface_finish": "Strictly matte, chalky, dry porous ceramic texture with fine grog speckles and subtle micro-grain. Never shiny Play-Doh, never glossy plastic, never smooth vinyl or CGI subsurface plasticine.",
+    "glaze_exceptions": "Only deliberate fired-ceramic accents explicitly noted in a character spec (such as reindeer_clay's satin-glazed cranberry ceramic bead nose) may carry a soft satin ceramic sheen.",
+    "sculptural_tactility": [
+      "Visible human thumbprint whorls and finger-pressed facets",
+      "Wooden sculpting tool gouges and boxwood modeling marks",
+      "Wire-cut clay slab ridges and hand-rolled coil seams",
+      "Pinched edges and slight handmade folk-art asymmetry"
+    ]
+  },
+  "master_ceramic_palette": {
+    "raw_earthenware": {
+      "hex": "#7A4B31",
+      "finish": "Unglazed coarse brown pottery clay with mineral grog"
+    },
+    "burnt_terracotta_slip": {
+      "hex": "#8C3A27",
+      "finish": "Matte iron-oxide burnt terracotta clay and dry slip"
+    },
+    "red_earthenware": {
+      "hex": "#913D2D",
+      "finish": "Matte red-brown iron earthenware clay"
+    },
+    "raw_burnt_umber": {
+      "hex": "#583922",
+      "finish": "Deep raw umber stoneware clay with wooden-tool facets"
+    },
+    "kaolin_matte_white": {
+      "hex": "#D8CBB5",
+      "finish": "Raw unglazed chalky cream-white kaolin clay"
+    },
+    "sandstone_clay": {
+      "hex": "#C4A987",
+      "finish": "Warm buff unglazed sandstone pottery clay"
+    },
+    "warm_bisque_elder": {
+      "hex": "#C88E6D",
+      "finish": "Warm porous terracotta bisque skin clay"
+    },
+    "warm_bisque_apprentice": {
+      "hex": "#D29875",
+      "finish": "Soft warm terracotta bisque clay with thumbprint texture"
+    },
+    "ochre_yellow_clay": {
+      "hex": "#BA873B",
+      "finish": "Matte raw yellow-ochre mineral clay slip"
+    },
+    "moss_green_slip": {
+      "hex": "#44634B",
+      "finish": "Matte earthy moss-green mineral slip glaze over porous clay"
+    },
+    "dark_ironstone": {
+      "hex": "#2B211C",
+      "finish": "Coarse dark charcoal-brown ironstone clay"
+    },
+    "satin_cranberry_ceramic": {
+      "hex": "#991F26",
+      "finish": "Satin-glazed fired ceramic cranberry bead accent"
+    }
+  },
+  "turnaround_sheet_standard": {
+    "aspect_ratio": "16:9",
+    "layout": "Single horizontal character model turnaround sheet showing exact same physical clay puppet from three consistent views left-to-right: (1) Full-body Front Orthographic View, (2) Full-body Side Profile Orthographic View, (3) Full-body 3/4 Front View. Consistent head-to-toe vertical alignment and scale across all three views, full character visible from top of head/hat/antlers to bottom of soles/hooves with generous margin.",
+    "background": "Clean, unadorned neutral warm pale-stone studio seamless sweep (#E5DFD5) with subtle soft tabletop contact shadows beneath feet/hooves; no props, no environment clutter, no distracting gradients.",
+    "lighting_and_camera": "Orthographic long-lens macro studio photography of a real physical stop-motion puppet; diffused 5000K overhead softbox key light, warm bounce fill, gentle grazing side-light to reveal chalky clay pores, thumbprint whorls, and wooden sculpting tool gouges.",
+    "negative_prompts": [
+      "shiny Play-Doh",
+      "glossy plastic",
+      "vinyl toy",
+      "smooth 3D CGI render",
+      "oily specular highlights",
+      "cropped feet or head",
+      "overlapping figures",
+      "busy background"
+    ]
+  },
+  "material_board": {
+    "id": "style_material_board",
+    "title": "Pottery Clay Material, Tool-Mark & Miniature Lighting Style Board",
+    "output_filename": "style_material_board.png",
+    "aspect_ratio": "16:9",
+    "swatches": [
+      "Raw brown earthenware clay (#7A4B31) — porous, chalky, grog-speckled",
+      "Burnt terracotta slip (#8C3A27) — matte iron-oxide ceramic wash",
+      "Raw kaolin matte white clay (#D8CBB5) — dry unglazed chalky cream coils",
+      "Dark ironstone clay (#2B211C) — coarse manganese/iron dark stoneware",
+      "Moss green slip (#44634B) & Ochre yellow clay (#BA873B) — matte mineral slips"
+    ],
+    "sculpting_mark_studies": [
+      "Macro swatch of human thumbprint whorls pressed into damp terracotta clay",
+      "Macro swatch of parallel wire-cut ridges from a potter's cutting wire",
+      "Macro swatch of wooden sculpting tool gouges and carved boxwood facets"
+    ],
+    "environment_lighting_vignettes": [
+      "Left vignette: Miniature handmade brown-clay & timber stop-motion workshop interior, warm amber tungsten lantern light raking across chalky terracotta workbenches, carved clay tools, and ochre/moss ceramic gift boxes",
+      "Right vignette: Miniature handmade claymation snowy village square at twilight, sculpted matte kaolin-clay snowdrifts with thumbprints, terracotta-roofed cottages with warm glowing windows, macro tabletop shallow depth-of-field"
+    ]
+  }
+}

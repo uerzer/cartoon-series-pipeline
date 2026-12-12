@@ -1,0 +1,61 @@
+{
+  "episode": 5,
+  "title": "Christmas Eve Finale",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e05_s01",
+      "scene": "workshop_interior",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 0,
+      "end_frame": 95,
+      "action": "workshop_discovery",
+      "dialogue": "Last check around the workshop!",
+      "audio_cue": "workshop_bells.wav",
+      "output_dir": "builds/e05/shots/s01"
+    },
+    {
+      "shot_id": "e05_s02",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 96,
+      "end_frame": 191,
+      "action": "tree_lighting",
+      "dialogue": "Farewell, snowy village!",
+      "audio_cue": "tree_chime.wav",
+      "output_dir": "builds/e05/shots/s02"
+    },
+    {
+      "shot_id": "e05_s03",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 192,
+      "end_frame": 311,
+      "action": "sleigh_departure",
+      "dialogue": "Merry Christmas to all!",
+      "audio_cue": "sleigh_bells_takeoff.wav",
+      "output_dir": "builds/e05/shots/s03"
+    }
+  ]
+}

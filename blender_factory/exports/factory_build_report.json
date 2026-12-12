@@ -1,0 +1,38 @@
+{
+  "sleigh_pottery": {
+    "mesh_name": "SleighBody",
+    "vertices": 32476,
+    "faces": 32278,
+    "triangles": 64556,
+    "bones": 0,
+    "bone_names": [],
+    "sockets": [
+      "HeroGiftSlot",
+      "HeroGiftSocket",
+      "HitchSocket",
+      "SantaSeatSlot",
+      "SeatSocket"
+    ],
+    "materials": [
+      "Clay_Terracotta",
+      "Clay_Umber",
+      "Clay_Moss",
+      "Clay_Ochre",
+      "Clay_BerryGlaze",
+      "Clay_Ironstone"
+    ],
+    "uv_layers": [
+      "UVMap"
+    ],
+    "bbox_m": {
+      "width_x": 1.3741,
+      "depth_y": 2.4547,
+      "height_z": 1.1027,
+      "min_z": 0.0,
+      "max_z": 1.1027
+    },
+    "blend_path": "C:\\Users\\Admin\\Documents\\Dev\\cartoon-series-pipeline\\blender_factory\\exports\\sleigh_pottery.blend",
+    "fbx_path": "C:\\Users\\Admin\\Documents\\Dev\\cartoon-series-pipeline\\blender_factory\\exports\\sleigh_pottery.fbx",
+    "preview_path": "C:\\Users\\Admin\\Documents\\Dev\\cartoon-series-pipeline\\design\\renders\\sleigh_pottery_preview.png"
+  }
+}

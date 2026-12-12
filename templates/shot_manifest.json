@@ -1,24 +1,82 @@
 {
   "shots": [
     {
-      "scene": "village_square",
-      "characters": ["santa_clay", "elf_clay"],
-      "camera": "master_cam",
+      "shot_id": "e01_s01",
+      "scene": "workshop_interior",
+      "characters": [
+        "elf_clay"
+      ],
+      "camera": "closeup_cam",
       "start_frame": 0,
-      "end_frame": 120,
-      "action": "wave_greeting",
-      "dialogue": "Merry Christmas!",
-      "audio_cue": "jingle_bells_short.wav"
+      "end_frame": 95,
+      "action": "workshop_discovery",
+      "dialogue": "Wait! One last gift on the bench!",
+      "audio_cue": "workshop_bells.wav",
+      "output_dir": "builds/e01/shots/s01"
     },
     {
+      "shot_id": "e01_s02",
       "scene": "village_square",
-      "characters": ["santa_clay", "reindeer_clay"],
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 96,
+      "end_frame": 203,
+      "action": "wave_greeting",
+      "dialogue": "Hold the sleigh, Santa!",
+      "audio_cue": "jingle_bells_short.wav",
+      "output_dir": "builds/e01/shots/s02"
+    },
+    {
+      "shot_id": "e01_s03",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "closeup_cam",
+      "start_frame": 204,
+      "end_frame": 311,
+      "action": "gift_handoff",
+      "dialogue": "Safe and sound atop the sack!",
+      "audio_cue": "tree_chime.wav",
+      "output_dir": "builds/e01/shots/s03"
+    },
+    {
+      "shot_id": "e01_s04",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
       "camera": "tracking_cam",
-      "start_frame": 121,
-      "end_frame": 240,
+      "start_frame": 312,
+      "end_frame": 407,
+      "action": "sleigh_board_and_rev",
+      "dialogue": "All aboard! Light the way, Rudolph!",
+      "audio_cue": "rudolph_glow.wav",
+      "output_dir": "builds/e01/shots/s04"
+    },
+    {
+      "shot_id": "e01_s05",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 408,
+      "end_frame": 527,
       "action": "sleigh_departure",
-      "dialogue": "Onward!",
-      "audio_cue": "sleigh_bells.wav"
+      "dialogue": "Merry Christmas to all, and to all a good night!",
+      "audio_cue": "sleigh_bells_takeoff.wav",
+      "output_dir": "builds/e01/shots/s05"
     }
   ]
 }

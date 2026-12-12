@@ -1,0 +1,53 @@
+{
+  "character_id": "reindeer_clay",
+  "name": "The Beast (Folk-Art Reindeer)",
+  "archetype": "The Beast / Folk-Art Geometric Sculpted Clay Quadruped",
+  "output_filename": "reindeer_sheet.png",
+  "rig_type": "quadruped",
+  "dimensions_m": {
+    "height": 1.65,
+    "length": 1.90
+  },
+  "silhouette_and_proportions": "Folk-art geometric sculpted clay quadruped (height 1.65m to antler tips, total length 1.90m). Blocky, faceted barrel-chested earthenware body with clean Scandinavian/folk-pottery geometric planes, upright sturdy neck, four thick columnar-tapered sculpted clay legs, and a short pinched upturned clay tail.",
+  "sculptural_details": [
+    "Broad flattened clay-slab antlers cut with a potter's wire, showing sharp slab edges, thumbprint dents, and branching folk-art geometry",
+    "Blocky faceted sandstone-clay muzzle seamlessly joined to a raw burnt-umber clay head with visible finger-blended clay seam lines",
+    "Round inset satin-glazed fired ceramic cranberry bead nose (#991F26) — the sole subtle ceramic glaze accent contrasting against the chalky raw clay body",
+    "Carved wooden-tool herringbone/ridge gouges sculpting a thick clay neck ruff/mane",
+    "Sturdy thick clay legs terminating in dark ironstone blocky hooves with wire-cut flat bases"
+  ],
+  "palette": {
+    "body_neck_and_legs": {
+      "hex": "#583922",
+      "material": "Raw coarse burnt-umber pottery clay with porous grog texture and wooden-paddle facets"
+    },
+    "muzzle_antlers_chest_ruff_and_tail": {
+      "hex": "#C4A987",
+      "material": "Matte unglazed sandstone pottery clay slabs"
+    },
+    "nose_bead": {
+      "hex": "#991F26",
+      "material": "Satin-glazed fired ceramic cranberry bead (soft ceramic sheen, not plastic)"
+    },
+    "hooves_and_eyes": {
+      "hex": "#2B211C",
+      "material": "Dark unglazed ironstone clay"
+    }
+  },
+  "turnaround_pose": "Neutral orthographic quadruped standing rigging pose (neutral T/A-equivalent four-legged stance: all four thick legs straight and clearly visible without overlap where possible, spine level, head facing straight forward, antlers symmetrical, tail neutral).",
+  "turnaround_views": [
+    "Front orthographic full-body view",
+    "Side profile orthographic full-body view (facing right, showing full 1.90m body length and leg spacing)",
+    "3/4 front full-body view"
+  ],
+  "unity_rig_pivots": [
+    "BodyPivot",
+    "HeadPivot",
+    "NoseLight",
+    "LegFLPivot",
+    "LegFRPivot",
+    "LegBLPivot",
+    "LegBRPivot",
+    "TailPivot"
+  ]
+}

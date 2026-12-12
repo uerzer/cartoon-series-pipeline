@@ -1,0 +1,60 @@
+{
+  "episode": 2,
+  "title": "Workshop Crunch",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e02_s01",
+      "scene": "workshop_interior",
+      "characters": [
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 0,
+      "end_frame": 95,
+      "action": "workshop_prep",
+      "dialogue": "Every ribbon tied tight!",
+      "audio_cue": "workshop_bells.wav",
+      "output_dir": "builds/e02/shots/s01"
+    },
+    {
+      "shot_id": "e02_s02",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "closeup_cam",
+      "start_frame": 96,
+      "end_frame": 191,
+      "action": "gift_handoff",
+      "dialogue": "Into the sleigh it goes!",
+      "audio_cue": "tree_chime.wav",
+      "output_dir": "builds/e02/shots/s02"
+    },
+    {
+      "shot_id": "e02_s03",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "wide_cam",
+      "start_frame": 192,
+      "end_frame": 287,
+      "action": "final_gather",
+      "dialogue": "Teamwork makes Christmas shine!",
+      "audio_cue": "grand_finale.wav",
+      "output_dir": "builds/e02/shots/s03"
+    }
+  ]
+}

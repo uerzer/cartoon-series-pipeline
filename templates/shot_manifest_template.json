@@ -1,0 +1,22 @@
+{
+  "episode": 1,
+  "title": "The Last Gift",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [1920, 1080],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e01_s01",
+      "scene": "workshop_interior",
+      "characters": ["elf_clay"],
+      "camera": "closeup_cam",
+      "start_frame": 0,
+      "end_frame": 95,
+      "action": "workshop_discovery",
+      "dialogue": "Wait! One last gift on the bench!",
+      "audio_cue": "seed_discovery.wav",
+      "output_dir": "builds/e01/shots/s01"
+    }
+  ]
+}

@@ -30,3 +30,11 @@ Thumbs.db
 *.mp4
 *.wav
 *.png
+
+unity/Temp/
+unity/UserSettings/
+unity/Library/
+builds/
+*.blend1
+*.mp4
+

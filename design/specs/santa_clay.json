@@ -1,0 +1,52 @@
+{
+  "character_id": "santa_clay",
+  "name": "The Elder (Santa)",
+  "archetype": "The Elder / Folk-Art Terracotta Santa",
+  "output_filename": "santa_sheet.png",
+  "rig_type": "biped",
+  "dimensions_m": {
+    "height": 1.85,
+    "base_width": 1.10
+  },
+  "silhouette_and_proportions": "Heavy, grounded pear-shaped ceramic silhouette (height 1.85m, wide stable base width 1.10m). Narrower sloped shoulders expanding into a broad pot-bellied terracotta coat torso with a thick bell-shaped lower hem, short sturdy planted legs, and chunky hand-sculpted three-fingered clay hands/mittens.",
+  "sculptural_details": [
+    "Bulbous hand-pinched terracotta bisque nose with visible thumbprint whorls",
+    "Layered carved clay-roll beard and thick rolled mustache formed from overlapping coils of raw kaolin clay with deep wooden-tool gouge grooves",
+    "Deep-set expressive dark ironstone bead eyes beneath chunky rolled kaolin clay eyebrows",
+    "Heavy matte burnt-terracotta winter coat and drooping cap edged with thick wire-cut slabs of unglazed kaolin clay trim",
+    "Wide dark ironstone clay belt around the widest belly circumference with a rough hand-carved square clay buckle",
+    "Visible potter thumbprints, palm facets, and boxwood sculpting gouges across all coat planes"
+  ],
+  "palette": {
+    "coat_and_hat": {
+      "hex": "#8C3A27",
+      "material": "Matte burnt terracotta pottery clay with dry iron-oxide slip (zero gloss)"
+    },
+    "beard_brows_and_trim": {
+      "hex": "#D8CBB5",
+      "material": "Raw unglazed chalky kaolin clay coils and slabs"
+    },
+    "boots_and_belt": {
+      "hex": "#2B211C",
+      "material": "Coarse dark unglazed ironstone clay"
+    },
+    "face_and_hands": {
+      "hex": "#C88E6D",
+      "material": "Warm porous terracotta bisque clay"
+    }
+  },
+  "turnaround_pose": "Symmetrical neutral A-pose (T/A rigging pose: arms held straight out at ~35 degrees away from the wide pear-shaped coat sides so torso and sleeves never overlap, palms facing slightly downward, chunky boots planted flat and separated).",
+  "turnaround_views": [
+    "Front orthographic full-body view",
+    "Side profile orthographic full-body view (facing right)",
+    "3/4 front full-body view"
+  ],
+  "unity_rig_pivots": [
+    "BodyPivot",
+    "HeadPivot",
+    "ArmLPivot",
+    "ArmRPivot",
+    "LegLPivot",
+    "LegRPivot"
+  ]
+}

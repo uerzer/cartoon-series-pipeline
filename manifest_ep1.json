@@ -1,0 +1,43 @@
+{
+  "episode": 1,
+  "created_at": "2026-12-07T21:44:45.749844Z",
+  "fps": 12,
+  "render_fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "style_kit": "claymation_v1",
+  "shots": [
+    {
+      "shot_id": "e01_s01",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "master_cam",
+      "start_frame": 0,
+      "end_frame": 120,
+      "action": "wave_greeting",
+      "dialogue": "Merry Christmas!",
+      "audio_cue": "jingle_bells_short.wav",
+      "output_dir": "builds/e01/shots/s01"
+    },
+    {
+      "shot_id": "e01_s02",
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "reindeer_clay"
+      ],
+      "camera": "tracking_cam",
+      "start_frame": 121,
+      "end_frame": 240,
+      "action": "sleigh_departure",
+      "dialogue": "Onward!",
+      "audio_cue": "sleigh_bells.wav",
+      "output_dir": "builds/e01/shots/s02"
+    }
+  ]
+}
