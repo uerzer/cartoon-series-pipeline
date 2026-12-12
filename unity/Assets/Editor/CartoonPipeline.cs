@@ -278,6 +278,7 @@ namespace CartoonPipeline
             try
             {
                 cam.targetTexture = rt;
+                cam.Render(); // warmup render: first batch frame after scene load crushes (stale fog/light globals, verified 2026-12-12)
                 int span = Mathf.Max(1, shot.end_frame - shot.start_frame);
 
                 for (int f = shot.start_frame; f <= shot.end_frame; f++)

@@ -124,7 +124,7 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
-            #pragma multi_compile_fog
+            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Fog.hlsl"
             #pragma multi_compile_instancing
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -280,7 +280,7 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
                 half4 grainTex = grainX * half(blend.x) + grainY * half(blend.y) + grainZ * half(blend.z);
 
                 half3 albedo = _BaseColor.rgb * lerp(half3(0.82h,0.82h,0.82h), grainTex.rgb * 1.6h, 0.45h); // grain is variation, not a black multiplier (batch fix 2026-12-12)
-                half cavity = lerp(1.0h, saturate(grainTex.a), half(_CavityStrength));
+                half cavity = lerp(1.0h, saturate(grainTex.a), half(saturate(_CavityStrength * 1.6))); // AO-ish cavity, matte clay
 
                 // Right-handed Triplanar fingerprint & modeling-tool normal perturbation
                 half3 tnormalX = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, uvX), _BumpScale);
@@ -327,9 +327,11 @@ Shader "Universal Render Pipeline/Custom/ClayStopMotion"
                 #endif
 
                 // Soft clay Spherical Harmonics ambient + micro-pore cavity occlusion + HDR emission
-                half3 ambient = (SampleSH(normalWS) + half3(0.38h,0.36h,0.34h)) * albedo * (0.88h * cavity); // flat floor: SH is zero in batch renders
+                half3 ambient = (SampleSH(normalWS) + half3(0.30h,0.28h,0.26h)) * albedo * (0.92h * cavity); // flat floor: SH is zero in batch renders
                 half3 finalColor = lighting + ambient + _EmissionColor.rgb;
-                finalColor = MixFog(finalColor, input.fogFactor);
+                float camDist = length(_WorldSpaceCameraPos - input.positionWS);
+                float fogAmt = saturate((camDist - 16.0) / 22.0) * 0.32; // deterministic clay distance fog; URP fog keywords crush batch renders (2026-12-12)
+                finalColor = lerp(finalColor, half3(0.13h,0.20h,0.38h), half(fogAmt));
 
                 return half4(finalColor, 1.0h);
             }

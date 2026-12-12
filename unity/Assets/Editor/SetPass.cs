@@ -27,21 +27,52 @@ namespace CartoonPipeline
             _master = AssetDatabase.LoadAssetAtPath<Material>("Assets/Styles/ClayMaster.mat");
             _rng = new System.Random(20261212);
             var root = new GameObject("SetPass_Clay").transform;
+            RenderSettings.fog = false; // at Apply start
             // Batch renders crush to black/blue through the clay post volumes;
             // own exposure here instead (verified 2026-12-12).
             foreach (var vol in UnityEngine.Object.FindObjectsByType<UnityEngine.Rendering.Volume>(FindObjectsSortMode.None))
-                vol.enabled = false;
+            // authored scene lights stay on
             foreach (var cam in UnityEngine.Object.FindObjectsByType<Camera>(FindObjectsSortMode.None))
             {
                 var data = cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
                 if (data != null) data.renderPostProcessing = false;
             }
             foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
-                if (l.name != "FireLight" && l.name != "HeroTreeGlowLight") l.enabled = false;
+            // authored scene lights stay on
             Lights(root, scene == "workshop_interior");
-            if (scene == "village_square") Village(root);
-            else if (scene == "workshop_interior") Workshop(root);
+            if (scene == "village_square") { Village(root); PlaceProp("snowman_clay", new Vector3(-3.4f,0f,1.6f), 18f, 1f); PlaceProp("gingerbread_clay", new Vector3(3.2f,0f,1.9f), -14f, 1f); PlaceProp("toy_train_clay", new Vector3(0.4f,0f,3.4f), 90f, 0.85f); }
+            else if (scene == "workshop_interior") { Workshop(root); PlaceProp("toy_train_clay", new Vector3(-1.8f,0.02f,-0.6f), 24f, 0.7f); PlaceProp("gingerbread_clay", new Vector3(1.9f,0f,-0.4f), -18f, 0.9f); }
             Debug.Log("[SetPass] applied to " + scene);
+        }
+
+        private static void PlaceProp(string asset, Vector3 pos, float rotY, float scale)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Props/" + asset + ".fbx");
+            if (prefab == null) { Debug.LogWarning("[SetPass] prop missing " + asset); return; }
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            go.name = asset + "_prop";
+            go.transform.position = pos;
+            go.transform.rotation = Quaternion.Euler(0, rotY, 0);
+            go.transform.localScale = Vector3.one * scale;
+            // Remap imported Lit materials to matte clay by canonical name
+            var colors = new System.Collections.Generic.Dictionary<string, Color> {
+                {"Kaolin", new Color(0.94f,0.91f,0.87f)}, {"BerryGlaze", new Color(0.72f,0.12f,0.16f)},
+                {"Ironstone", new Color(0.16f,0.15f,0.17f)}, {"Ochre", new Color(0.84f,0.60f,0.23f)},
+                {"Umber", new Color(0.29f,0.19f,0.14f)}, {"Earthenware", new Color(0.56f,0.33f,0.20f)},
+                {"Moss", new Color(0.25f,0.43f,0.29f)}, {"EyeBead", new Color(0.08f,0.08f,0.09f)},
+                {"Terracotta", new Color(0.72f,0.26f,0.18f)}, {"Bisque", new Color(0.91f,0.71f,0.59f)},
+            };
+            foreach (var r in go.GetComponentsInChildren<Renderer>())
+            {
+                var mats = r.sharedMaterials;
+                for (int i = 0; i < mats.Length; i++)
+                {
+                    if (mats[i] == null) continue;
+                    foreach (var kv in colors)
+                        if (mats[i].name.Contains(kv.Key)) { mats[i] = Clay(kv.Value, 1.25f); break; }
+                }
+                r.sharedMaterials = mats;
+            }
         }
 
         private static Material Clay(Color c, float bump = 1.15f, float emission = 0f)
@@ -51,7 +82,7 @@ namespace CartoonPipeline
             if (m.HasProperty("_Color")) m.SetColor("_Color", c);
             if (m.HasProperty("_BumpScale")) m.SetFloat("_BumpScale", bump);
             if (m.HasProperty("_TriplanarScale")) m.SetFloat("_TriplanarScale", 3.0f);
-            if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", c * 0.38f); }
+            if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.SetColor("_EmissionColor", c * 0.06f); }
             if (emission > 0f && m.HasProperty("_EmissionColor"))
             {
                 m.EnableKeyword("_EMISSION");
@@ -87,7 +118,7 @@ namespace CartoonPipeline
             var key = keyGo.AddComponent<Light>();
             key.type = LightType.Directional;
             key.color = interior ? new Color(1f, 0.82f, 0.60f) : new Color(0.85f, 0.90f, 1f);
-            key.intensity = interior ? 6f : 8f;
+            key.intensity = interior ? 1.1f : 1.2f;
             key.shadows = LightShadows.None; // batch shadowmap zeroes main light (verified)
             var fillGo = new GameObject("SetPass_FillLight");
             fillGo.transform.SetParent(root, false);
@@ -95,7 +126,7 @@ namespace CartoonPipeline
             var fill = fillGo.AddComponent<Light>();
             fill.type = LightType.Point;
             fill.color = new Color(1f, 0.78f, 0.52f);
-            fill.intensity = interior ? 30f : 60f;
+            fill.intensity = interior ? 5f : 6f;
             fill.range = 22f;
             fill.shadows = LightShadows.None;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
@@ -242,7 +273,7 @@ namespace CartoonPipeline
                 Prim(bg, PrimitiveType.Sphere, "PlateStar",
                     new Vector3(J(19f), 5.5f + (float)_rng.NextDouble() * 6.5f, -16.7f),
                     Vector3.one * (0.09f + (float)_rng.NextDouble() * 0.1f), starMat);
-            RenderSettings.fog = true;
+            RenderSettings.fog = false; // clay shader does own distance fog; scene fog crushes batch
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.fogColor = new Color(0.13f, 0.20f, 0.38f);
             RenderSettings.fogStartDistance = 14f;
