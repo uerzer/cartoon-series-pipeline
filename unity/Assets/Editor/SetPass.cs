@@ -40,8 +40,8 @@ namespace CartoonPipeline
             foreach (var l in UnityEngine.Object.FindObjectsByType<Light>(FindObjectsSortMode.None))
             // authored scene lights stay on
             Lights(root, scene == "workshop_interior");
-            if (scene == "village_square") { Village(root); PlaceProp("snowman_clay", new Vector3(-3.4f,0f,1.6f), 18f, 1f); PlaceProp("gingerbread_clay", new Vector3(3.2f,0f,1.9f), -14f, 1f); PlaceProp("toy_train_clay", new Vector3(0.4f,0f,3.4f), 90f, 0.85f); }
-            else if (scene == "workshop_interior") { Workshop(root); PlaceProp("toy_train_clay", new Vector3(-1.8f,0.02f,-0.6f), 24f, 0.7f); PlaceProp("gingerbread_clay", new Vector3(1.9f,0f,-0.4f), -18f, 0.9f); }
+            if (scene == "village_square") { Village(root); PlaceProp("snowman_clay", new Vector3(-3.4f,0f,1.6f), 18f, 1f); PlaceProp("gingerbread_clay", new Vector3(3.2f,0f,1.9f), 166f, 1f); PlaceProp("toy_train_clay", new Vector3(0.4f,0f,3.4f), 90f, 0.85f); }
+            else if (scene == "workshop_interior") { Workshop(root); PlaceProp("toy_train_clay", new Vector3(-1.8f,0.02f,-0.6f), 24f, 0.7f); PlaceProp("gingerbread_clay", new Vector3(1.9f,0f,-0.4f), 162f, 0.9f); }
             Debug.Log("[SetPass] applied to " + scene);
         }
 
@@ -118,7 +118,7 @@ namespace CartoonPipeline
             var key = keyGo.AddComponent<Light>();
             key.type = LightType.Directional;
             key.color = interior ? new Color(1f, 0.82f, 0.60f) : new Color(0.85f, 0.90f, 1f);
-            key.intensity = interior ? 1.1f : 1.2f;
+            key.intensity = interior ? 0.85f : 0.8f;
             key.shadows = LightShadows.None; // batch shadowmap zeroes main light (verified)
             var fillGo = new GameObject("SetPass_FillLight");
             fillGo.transform.SetParent(root, false);
@@ -126,7 +126,7 @@ namespace CartoonPipeline
             var fill = fillGo.AddComponent<Light>();
             fill.type = LightType.Point;
             fill.color = new Color(1f, 0.78f, 0.52f);
-            fill.intensity = interior ? 5f : 6f;
+            fill.intensity = interior ? 3.5f : 4f;
             fill.range = 22f;
             fill.shadows = LightShadows.None;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
