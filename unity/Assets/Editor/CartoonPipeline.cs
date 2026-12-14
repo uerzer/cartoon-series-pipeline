@@ -173,6 +173,7 @@ namespace CartoonPipeline
             // Always force a fresh scene reload to purge previously instantiated rigs, snow, and props
             Scene activeScene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             SetPass.Apply(shot.scene);
+            SetDressingV2.Apply(shot.scene);
 
             bool isVillage = shot.scene == "village_square";
             CharRig santa = EnsureCharacter("santa_clay", shot.characters, isVillage && shot.action != "reindeer_warmup", activeScene);
