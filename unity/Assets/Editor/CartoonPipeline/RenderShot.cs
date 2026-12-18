@@ -47,8 +47,8 @@ public static class CartoonPipeline
     const string StylesDir = "Assets/Styles";
     const string ClayMaterialPrefix = "Clay_";
 
-    static readonly string[] RequiredScenes = { "workshop", "village_square", "sleigh_ridge" };
-    static readonly string[] RequiredPrefabs = { "santa_clay", "elf_clay", "reindeer_clay" };
+    static readonly string[] RequiredScenes = { "workshop", "village_square", "snowy_lane", "village_rooftops", "sleigh_ridge" };
+    static readonly string[] RequiredPrefabs = { "santa_clay", "elf_clay", "juniper_clay", "reindeer_clay" };
 
     // -----------------------------------------------------------------------
     // Entry point: -executeMethod CartoonPipeline.RenderShot -shotJson <path>

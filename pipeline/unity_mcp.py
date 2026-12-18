@@ -86,6 +86,19 @@ def count_frames(shot_dir: Path) -> int:
     return len(list(shot_dir.glob("frame_[0-9][0-9][0-9][0-9].png")))
 
 
+def preflight(shots, project: Path) -> list:
+    """Return style-kit assets the shots need that are missing on disk."""
+    missing = []
+    for shot in shots:
+        need = [project / "Assets" / "Scenes" / f"{shot['scene']}.unity"]
+        need += [project / "Assets" / "Characters" / f"{c}.prefab" for c in shot.get("characters", [])]
+        for path in need:
+            rel = path.relative_to(project).as_posix()
+            if not path.is_file() and rel not in missing:
+                missing.append(rel)
+    return missing
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Render shots via Unity batch mode")
     ap.add_argument("--manifest", type=Path, required=True, help="Path to builds/eNN/manifest.json")
@@ -95,6 +108,8 @@ def main(argv=None) -> int:
     ap.add_argument("--unity-editor", default=None, help="Path to Unity.exe (overrides everything else)")
     ap.add_argument("--dry-run", action="store_true",
                     help="Print the shot.json payloads and Unity commands without launching Unity or writing files")
+    ap.add_argument("--skip-preflight", action="store_true",
+                    help="Do not check that scenes/prefabs exist before launching Unity")
     args = ap.parse_args(argv)
 
     cfg = load_config()
@@ -114,6 +129,16 @@ def main(argv=None) -> int:
         if not shots:
             ids = ", ".join(s["shot_id"] for s in manifest["shots"])
             sys.exit(f"Shot '{args.shot}' not in manifest. Available: {ids}")
+
+    if not args.skip_preflight:
+        missing = preflight(shots, project)
+        if missing:
+            print(f"Preflight FAILED: {len(missing)} style-kit asset(s) missing under {project}:")
+            for m in missing:
+                print(f"  - {m}")
+            print("Build the style kit first (see OPUS_PLAN_STATUS.md), or pass --skip-preflight.")
+            return 1
+        print("Preflight: all scenes and prefabs present.")
 
     print(f"Unity editor: {editor} ({editor_source})")
     print(f"Unity project: {project}")
