@@ -1,24 +1,399 @@
 {
+  "title": "The Nice List",
   "shots": [
     {
-      "scene": "village_square",
-      "characters": ["santa_clay", "elf_clay"],
-      "camera": "master_cam",
-      "start_frame": 0,
-      "end_frame": 120,
-      "action": "wave_greeting",
-      "dialogue": "Merry Christmas!",
-      "audio_cue": "jingle_bells_short.wav"
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 144,
+      "action": "workshop_morning_wide",
+      "dialogue": "",
+      "audio_cue": "workshop_ambience.wav"
     },
     {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 120,
+      "action": "santa_opens_the_nice_list",
+      "dialogue": "Let's see who has been good this year.",
+      "audio_cue": "page_turn.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "elf_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 120,
+      "action": "pip_tiptoes_in_with_cocoa",
+      "dialogue": "Cocoa for the big book, Santa!",
+      "audio_cue": "mug_clink.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "cocoa_splashes_on_open_page",
+      "dialogue": "Oh no, oh no, oh no!",
+      "audio_cue": "splash_squelch.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 120,
+      "action": "santa_lifts_soggy_page",
+      "dialogue": "The ink is running right off Juniper Button's name.",
+      "audio_cue": "drip_tick.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "santa_squints_at_blank_line",
+      "dialogue": "The list only writes what the village does.",
+      "audio_cue": ""
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "orbit",
+      "frame_count": 132,
+      "action": "pip_and_santa_circle_the_book",
+      "dialogue": "Then we go down to the village and find out why!",
+      "audio_cue": "wood_creak.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 132,
+      "action": "biscuit_bursts_through_the_door",
+      "dialogue": "Wait for me! My bells are already on!",
+      "audio_cue": "door_bang.wav"
+    },
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "reindeer_clay",
+        "santa_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "biscuit_nods_antlers_jingle",
+      "dialogue": "The list needs legs, boss. Let's go.",
+      "audio_cue": "reindeer_snort.wav"
+    },
+    {
+      "act": 2,
+      "scene": "snowy_lane",
+      "characters": [
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 144,
+      "action": "sleigh_slides_down_snowy_lane",
+      "dialogue": "",
+      "audio_cue": "sleigh_bells_short.wav"
+    },
+    {
+      "act": 2,
       "scene": "village_square",
-      "characters": ["santa_clay", "reindeer_clay"],
-      "camera": "tracking_cam",
-      "start_frame": 121,
-      "end_frame": 240,
-      "action": "sleigh_departure",
-      "dialogue": "Onward!",
-      "audio_cue": "sleigh_bells.wav"
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 168,
+      "action": "village_lantern_festival_wide",
+      "dialogue": "Look at all these lanterns, Pip!",
+      "audio_cue": "village_chatter.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "elf_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 120,
+      "action": "pip_hops_along_the_stone_path",
+      "dialogue": "Now where is Juniper Button?",
+      "audio_cue": "footsteps_snow.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "elf_clay",
+        "juniper_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 144,
+      "action": "juniper_sweeps_snow_alone",
+      "dialogue": "Nobody keeps a list for a sweeper.",
+      "audio_cue": "broom_swish.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "juniper_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "juniper_hugs_her_broom",
+      "dialogue": "I broke the fair lantern. I was too scared to say.",
+      "audio_cue": "small_sniff.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "elf_clay",
+        "juniper_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 120,
+      "action": "pip_points_at_the_blank_line",
+      "dialogue": "The list is blank by your name because you hide your kindness, Juniper.",
+      "audio_cue": "page_flutter.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "juniper_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "santa_kneels_to_her_height",
+      "dialogue": "Quiet kindness still counts. Let me show you.",
+      "audio_cue": "soft_bell.wav"
+    },
+    {
+      "act": 2,
+      "scene": "snowy_lane",
+      "characters": [
+        "juniper_clay",
+        "reindeer_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 144,
+      "action": "juniper_feeds_sparrows_on_fence",
+      "dialogue": "I save crumbs for the sparrows every morning.",
+      "audio_cue": "sparrow_chirps.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "juniper_clay",
+        "reindeer_clay"
+      ],
+      "camera": "orbit",
+      "frame_count": 132,
+      "action": "book_glows_as_deeds_return",
+      "dialogue": "Look! The ink is coming back!",
+      "audio_cue": "magic_chime.wav"
+    },
+    {
+      "act": 2,
+      "scene": "village_square",
+      "characters": [
+        "juniper_clay",
+        "santa_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "juniper_reads_her_name_in_gold",
+      "dialogue": "My name... with a little star beside it?",
+      "audio_cue": "harp_gasp.wav"
+    },
+    {
+      "act": 2,
+      "scene": "snowy_lane",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 120,
+      "action": "santa_checks_sleigh_harness",
+      "dialogue": "Good. The sleigh must fly to the windy ridge.",
+      "audio_cue": "harness_clink.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay",
+        "juniper_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 168,
+      "action": "sleigh_ready_on_windy_ridge",
+      "dialogue": "Hold on tight, everyone!",
+      "audio_cue": "wind_howl_soft.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "elf_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 120,
+      "action": "gust_lifts_the_nice_list",
+      "dialogue": "Oh! The book is flying away!",
+      "audio_cue": "wind_gust.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "elf_clay",
+        "juniper_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 96,
+      "action": "juniper_leaps_and_catches_page",
+      "dialogue": "Got it! I've got the list!",
+      "audio_cue": "thump_soft.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "juniper_clay",
+        "santa_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "juniper_holds_list_out_to_santa",
+      "dialogue": "This list is for everyone who tries, Santa. Even me.",
+      "audio_cue": "page_flutter.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "santa_clay",
+        "juniper_clay"
+      ],
+      "camera": "medium_two_shot",
+      "frame_count": 120,
+      "action": "santa_hands_her_the_golden_pen",
+      "dialogue": "Then you can write the newest line yourself.",
+      "audio_cue": "pen_click.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "juniper_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 96,
+      "action": "juniper_writes_her_own_name",
+      "dialogue": "Juniper Button did a kind thing today.",
+      "audio_cue": "pen_scratch.wav"
+    },
+    {
+      "act": 3,
+      "scene": "sleigh_ridge",
+      "characters": [
+        "santa_clay",
+        "elf_clay",
+        "reindeer_clay",
+        "juniper_clay"
+      ],
+      "camera": "orbit",
+      "frame_count": 144,
+      "action": "sleigh_lifts_off_over_the_ridge",
+      "dialogue": "Biscuit, take us up!",
+      "audio_cue": "sleigh_takeoff.wav"
+    },
+    {
+      "act": 3,
+      "scene": "village_rooftops",
+      "characters": [
+        "elf_clay",
+        "juniper_clay"
+      ],
+      "camera": "dolly_track",
+      "frame_count": 168,
+      "action": "sleigh_flies_over_sleeping_rooftops",
+      "dialogue": "Shh, the village is still dreaming.",
+      "audio_cue": "flight_whoosh_soft.wav"
+    },
+    {
+      "act": 3,
+      "scene": "village_rooftops",
+      "characters": [
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 132,
+      "action": "lantern_lights_wink_below",
+      "dialogue": "Everyone we helped is smiling down there.",
+      "audio_cue": "bells_far_away.wav"
+    },
+    {
+      "act": 3,
+      "scene": "village_rooftops",
+      "characters": [
+        "santa_clay",
+        "juniper_clay",
+        "elf_clay",
+        "reindeer_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 180,
+      "action": "final_wide_under_the_star",
+      "dialogue": "Merry Christmas, Juniper Button.",
+      "audio_cue": "finale_choir_soft.wav"
     }
   ]
 }

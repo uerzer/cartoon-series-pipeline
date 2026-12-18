@@ -17,8 +17,13 @@
 ## Install Python dependencies
 
 ```powershell
-pip install pyyaml requests
+pip install -r pipeline/requirements.txt
 ```
+
+Unity editor lookup for batch rendering: `--unity-editor` argument, then the
+`UNITY_EDITOR` environment variable, then `unity.editor_path` in
+`pipeline/config.yaml`, then the newest install under
+`C:\Program Files\Unity\Hub\Editor`.
 
 ## Open the project
 
@@ -35,16 +40,31 @@ pip install pyyaml requests
 
 ## Render a shot
 
+Run all commands from the repository root. Outputs go to `builds/eNN/`.
+
 ```powershell
-# Generate shot manifest
-python pipeline/shot_manifest.py --episode 1 --shots templates/shot_manifest.json
+# 1. Smoke test first (2 shots, 4 s). Expected to fail the episode validator.
+python pipeline/shot_manifest.py --episode 2 --shots templates/smoke_test.json --builds-dir builds
 
-# Drive Unity to render frames (via unity mcp / batch mode)
-python pipeline/unity_mcp.py --manifest builds/episode_1/manifest.json
+# 2. Build the full episode manifest and validate it against the directive
+python pipeline/shot_manifest.py --episode 1 --shots templates/episode_01_the_nice_list.json
+python pipeline/validate_manifest.py builds/e01/manifest.json
 
-# Assemble frames + audio into MP4
-python pipeline/assemble.py --input builds/episode_1/frames --output builds/episode_1/episode_01.mp4
+# 3. Check the Unity commands without launching Unity
+python pipeline/unity_mcp.py --manifest builds/e01/manifest.json --dry-run
+
+# 4. Render (one shot first, then the full episode)
+python pipeline/unity_mcp.py --manifest builds/e01/manifest.json --shot e01_s01
+python pipeline/unity_mcp.py --manifest builds/e01/manifest.json
+
+# 5. Assemble all shots in manifest order into one MP4 (add --audio if you have a mix)
+python pipeline/assemble.py --manifest builds/e01/manifest.json --output builds/e01/episode_01.mp4 --audio path\to\episode_mix.wav
+
+# Single shot folder, legacy mode
+python pipeline/assemble.py --input builds/e01/shots/s01 --output builds/e01/s01_preview.mp4
 ```
+
+`templates/shot_manifest.json` is the same content as the episode template.
 
 ## Notes
 

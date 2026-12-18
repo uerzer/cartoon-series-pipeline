@@ -26,8 +26,8 @@ Copy these files to your Windows machine to restore the same context, skills, an
 - User: `admin` — prefers direct action, terse answers, no telemetry/lock-in
 - Mac: Apple Silicon M1 Pro, macOS 26.6.2, zsh
 - Windows: RTX 3060 6GB, 32GB RAM — Unity 6 + URP target
-- Tailscale: Mac at 100.119.160.60, Windows at 100.76.168.27
-- Hermes peer: `windows` at http://100.76.168.27:8642, key `hermes-desktop-secret`
+- Tailscale: Mac at <MAC_TAILSCALE_IP>, Windows at <WINDOWS_TAILSCALE_IP>
+- Hermes peer: `windows` at http://<WINDOWS_TAILSCALE_IP>:8642, key in `~/.hermes/.env` (never commit the value)
 - Peer DM verified working: `hermes peer dm windows "ping"` → `Pong.`
 
 ## Hermes config on Windows
@@ -58,7 +58,7 @@ hermes skill install make-the-film remote-render-farm
 - Council of Minds convened — recommended Unity local pipeline over generative video
 - Config migrated from vertex (broken, 403/429) to gemini (free AI Studio)
 - Remote-render-farm skill created at ~/.hermes/skills/mlops-inference/remote-render-farm/
-- Unity peer connection established — port 8642, key hermes-desktop-secret
+- Unity peer connection established — port 8642, key in `~/.hermes/.env`
 
 ## Next steps (from handover)
 

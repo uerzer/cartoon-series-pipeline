@@ -1,24 +1,32 @@
-# Cartoon series pipeline configuration
+# Cartoon series pipeline configuration.
+#
+# Every path in this file is relative to the repository root (the folder that
+# contains pipeline/). Use forward slashes. Absolute paths also work.
+
 project:
   name: "Christmas Cartoon Series"
   style: "claymation"
-  target_fps: 12
-  render_fps: 24
+  style_kit: "claymation_v1"
+  target_fps: 12        # animation/keyframe rate
+  render_fps: 24        # output frame rate (validator requires 24)
   resolution:
     width: 1920
     height: 1080
 
 paths:
-  unity_project: "../unity"
-  builds_dir: "../builds"
-  shots_dir: "../shots"
-  assets_dir: "../unity/Assets"
+  unity_project: "unity"
+  builds_dir: "builds"          # builds/eNN/manifest.json, builds/eNN/shots/sNN/
+  shots_dir: "shots"
+  assets_dir: "unity/Assets"
 
 unity:
-  version: "6.0"
+  version: "6000.6"
   pipeline: "URP"
-  editor_path: "C:/Program Files/Unity/Hub/Editor/6000.x.x/Editor/Unity.exe"  # update to your install
-  capture_tool: "Recorder"  # Unity Recorder or custom capture script
+  # Unity.exe used for batch rendering. Leave empty to auto-detect the newest
+  # editor under C:/Program Files/Unity/Hub/Editor/*/Editor/Unity.exe.
+  # Precedence: --unity-editor arg > UNITY_EDITOR env var > this value > auto-detect.
+  editor_path: ""
+  capture_tool: "RenderShot"  # Assets/Editor/CartoonPipeline/RenderShot.cs (Camera.Render -> PNG); Unity Recorder not required
 
 render:
   samples: 32

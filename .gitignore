@@ -1,32 +1,55 @@
-# Unity
-[Ll]ibrary/
-[Ll]ogs/
-[Mm]emory/
-[Rr]eports/
-[Ss]cripts/
-[Bb]uild/
-[Bb]uilds/
-[Oo]bj/
-[Ss]tats/
-[Ss]cenes/
-MemoryCaches/
-Plugins/PluginHandler/
+# ---------------------------------------------------------------------------
+# Unity project (lives in unity/). Anchored so scripts/, Scenes/, Styles/,
+# and Memory-named folders are NOT ignored.
+# ---------------------------------------------------------------------------
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Bb]uild/
+unity/[Bb]uilds/
+unity/[Ll]ogs/
+unity/[Uu]ser[Ss]ettings/
+unity/[Mm]emory[Cc]aptures/
+unity/[Rr]eports/
+unity/[Ss]tats/
+unity/MemoryCaches/
 
+# Generated IDE / solution files
+unity/*.csproj
+unity/*.sln
+unity/*.suo
+unity/*.user
+unity/*.userprefs
+unity/*.pidb
+unity/*.booproj
+unity/.vs/
+unity/.idea/
+unity/*.tmp
+unity/*.csproj.*
+
+# ---------------------------------------------------------------------------
+# Pipeline output (repo root only). Frames, manifests and episode MP4s.
+# ---------------------------------------------------------------------------
+/builds/
+
+# ---------------------------------------------------------------------------
 # Python
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.env
 .venv/
-env/
 venv/
+env/
 
+# Secrets
+.env
+.env.local
+
+# ---------------------------------------------------------------------------
 # OS
+# ---------------------------------------------------------------------------
 .DS_Store
 Thumbs.db
-
-# FFmpeg outputs
-*.mp4
-*.wav
-*.png
+desktop.ini

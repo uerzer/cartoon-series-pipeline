@@ -1,0 +1,31 @@
+{
+  "title": "Smoke test (2 shots, 4 s)",
+  "shots": [
+    {
+      "act": 1,
+      "scene": "workshop",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "establish_wide",
+      "frame_count": 48,
+      "action": "smoke_wide_workshop",
+      "dialogue": "Smoke test one.",
+      "audio_cue": "workshop_ambience.wav"
+    },
+    {
+      "act": 1,
+      "scene": "village_square",
+      "characters": [
+        "santa_clay",
+        "elf_clay"
+      ],
+      "camera": "close_reaction",
+      "frame_count": 48,
+      "action": "smoke_close_village",
+      "dialogue": "Smoke test two.",
+      "audio_cue": "page_turn.wav"
+    }
+  ]
+}

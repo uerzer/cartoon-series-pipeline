@@ -9,7 +9,7 @@ pipeline/          # Python CLI: shot manifest, Unity orchestration, FFmpeg asse
 unity/             # Unity 6 URP project: locked style kit, characters, sets, scenes
 templates/         # Example shot manifests
 scripts/           # Windows batch helpers
-hermes-config/     # Hermes config.yaml for Windows setup
+hermes-config/     # Hermes config commands (config.txt) for Windows setup
 hermes-skills/     # Hermes skills to install on Windows
 ```
 
@@ -25,9 +25,9 @@ hermes-skills/     # Hermes skills to install on Windows
 - Unity 6 + URP (Universal Render Pipeline)
 - Real-time capture via Unity Recorder or custom capture script; no offline Blender render farm
 
-## Can I control Windows from Mac?
+## Status
 
-No. I run on your Mac. I cannot log into or execute commands on your Windows machine. You must run the setup and render steps on Windows yourself. I provide everything in this repo so you can clone and self-serve.
+See `OPUS_PLAN_STATUS.md` for what works, what is verified, and what still needs a human (Unity style lock).
 
 ## Handover — Windows setup (one-time)
 
@@ -49,11 +49,9 @@ No. I run on your Mac. I cannot log into or execute commands on your Windows mac
 
 ## What the setup script does
 
-- Installs Unity Hub and Python dependencies
-- Configures Hermes with `gemini` provider (free, no Vertex billing)
-- Installs Hermes skills (`make-the-film`, `remote-render-farm`)
-- Copies Hermes config to `%USERPROFILE%\.hermes\config.yaml`
-- Walks you through Unity project opening and style lock
+- Checks Python, installs `pipeline/requirements.txt` (pyyaml)
+- Checks ffmpeg and the Unity 6000.6.12f1 editor (prints install hints; installs nothing else)
+- Prints Unity Hub steps and the optional Hermes commands (no sign-ins are run)
 
 ## Files
 
@@ -61,12 +59,15 @@ No. I run on your Mac. I cannot log into or execute commands on your Windows mac
 - `windows-setup.md` — detailed Windows install & setup guide
 - `scripts/setup-windows.bat` — one-click Windows setup (recommended entry point)
 - `scripts/build.bat` — one-command episode render
-- `scripts/install-unity.bat` — Unity Hub + Python deps helper
+- `scripts/install-unity.bat` — prints Unity Hub install steps
 - `pipeline/shot_manifest.py` — CLI to generate structured shot data from an approved episode outline
 - `pipeline/unity_mcp.py` — Drives Unity via `unity mcp` CLI / MCP to stage shots and record
 - `pipeline/assemble.py` — FFmpeg wrapper: image sequence + audio → MP4
-- `pipeline/config.yaml` — Pipeline configuration (resolution, fps, output paths)
-- `templates/shot_manifest.json` — Example shot manifest
-- `hermes-config/config.yaml` — Hermes config for Windows (gemini provider, edge TTS)
+- `pipeline/config.yaml` — Pipeline configuration (resolution, fps, repo-relative paths)
+- `pipeline/validate_manifest.py` — enforces the episode directive (150-180 s, 24-36 shots, 3 acts, camera variety, no loops)
+- `unity/Assets/Editor/CartoonPipeline/RenderShot.cs` — batch-mode renderer (`-executeMethod CartoonPipeline.RenderShot -shotJson <file>`) and `ValidateStyleKit`
+- `templates/shot_manifest.json` — default episode (same as `episode_01_the_nice_list.json`: 30 shots, 156.5 s)
+- `templates/smoke_test.json` — 2-shot smoke test (fails the validator on purpose)
+- `hermes-config/config.txt` — Hermes config commands for Windows (gemini provider, edge TTS)
 - `hermes-skills/skills.txt` — Hermes skills to install
 - `unity/Assets/Styles/clay-shader.md` — locked clay material spec (build once, reuse)
